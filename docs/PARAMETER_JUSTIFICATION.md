@@ -2,11 +2,17 @@
 
 ## Overview
 
-This document provides the theoretical foundation and empirical justification for all parameters used in the AI Readiness & ROI Simulator. Following best practices in **Multi-Criteria Decision Analysis (MCDA)** and **Operations Research**, each parameter is:
+This document explains the reasoning behind the parameters used in the AI Readiness & ROI Simulator.
+
+> **Basis of the parameters:** The weights, gates, automation shift rates, adoption rate and implementation costs are **illustrative assumptions** chosen by the analyst. They were not estimated from data or taken from verified industry benchmarks. Earlier versions of this document attributed specific figures to consulting and vendor research. Those figures could not be verified against accessible primary sources and have been removed. Two external figures were verified and are linked where they are used: the BLS median wage (Section 4.3) and the GDPR maximum fine (Section 3.3).
+>
+> Reproducing the model's results from the committed inputs shows that the calculations are consistent. It does not show that these assumptions are valid. Replace them with your own organization's data before using the model for a decision.
+
+Each parameter is:
 
 1. **Defined** - What it measures and why it matters
-2. **Justified** - Research basis or industry benchmark
-3. **Bounded** - Valid ranges and edge cases
+2. **Explained** - The reasoning behind the assumed value
+3. **Bounded** - Suggested ranges (also assumptions) and edge cases
 4. **Calibratable** - How to adjust based on organizational data
 
 ---
@@ -15,7 +21,7 @@ This document provides the theoretical foundation and empirical justification fo
 
 ### 1.1 The Weight Selection Problem
 
-In weighted scoring models, weight selection is the most scrutinized parameter choice. Three approaches exist:
+In weighted scoring models, weight selection is the most scrutinized parameter choice. Common approaches include:
 
 | Method | Description | When to Use |
 |--------|-------------|-------------|
@@ -24,7 +30,7 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 | **Data-Driven (AHP/ANP)** | Pairwise comparisons → eigenvector | When stakeholder consensus needed |
 | **Regression-Based** | Fit weights to historical outcomes | When outcome data exists |
 
-**Our Approach:** Expert elicitation informed by industry research, with scenario-based sensitivity analysis.
+**Our Approach:** Analyst-assigned illustrative weights, examined with scenario-based sensitivity analysis. No expert panel was surveyed and no outcome data was fitted.
 
 ---
 
@@ -32,19 +38,11 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 
 #### ROI Weight = 0.45 (Highest)
 
-**Justification:**
-- McKinsey (2023): "ROI remains the primary decision criterion for 67% of AI investment decisions"
-- Gartner AI Adoption Survey (2022): CFO sign-off required for 78% of AI projects; financial metrics dominate
-- Harvard Business Review: "The business case—not technical elegance—determines AI project survival"
+**Reasoning (illustrative assumption):**
+- The model is meant to support an investment decision, so expected financial return gets the largest weight
+- The specific value 0.45 is a judgment, not an estimate
 
-**Research Basis:**
-| Source | Finding |
-|--------|---------|
-| McKinsey Global AI Survey 2023 | 67% of organizations cite ROI as top criterion |
-| Deloitte AI Institute 2022 | Average AI project requires 18-month payback expectation |
-| MIT Sloan Management Review | Projects with clear ROI metrics 3.2x more likely to proceed |
-
-**Valid Range:** 0.30 - 0.60
+**Suggested Range:** 0.30 - 0.60
 - Below 0.30: Organization may be pursuing "innovation theater"
 - Above 0.60: May underweight implementation feasibility
 
@@ -52,20 +50,12 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 
 #### Readiness Weight = 0.35 (Second)
 
-**Justification:**
-- Gartner: "85% of AI projects fail due to data quality and process readiness issues, not algorithm performance"
-- Process maturity is a prerequisite, not a nice-to-have
-- Organizations overestimate readiness by 40% on average (Accenture 2022)
+**Reasoning (illustrative assumption):**
+- Automation depends on usable data and a reasonably standardized process
+- Readiness is weighted below ROI because the readiness gate already removes the weakest candidates
+- The specific value 0.35 is a judgment, not an estimate
 
-**Research Basis:**
-| Source | Finding |
-|--------|---------|
-| Gartner 2022 | 85% AI failures trace to data/process issues |
-| Accenture State of AI 2022 | 40% readiness overestimation gap |
-| IEEE Software Engineering | Process standardization correlates r=0.72 with automation success |
-| VentureBeat AI Survey | "Data readiness" cited as #1 barrier by 61% of practitioners |
-
-**Valid Range:** 0.25 - 0.45
+**Suggested Range:** 0.25 - 0.45
 - Below 0.25: Ignoring implementation reality
 - Above 0.45: Over-indexing on preparation vs. action
 
@@ -73,20 +63,12 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 
 #### Risk Weight = 0.20 (Lowest in Baseline)
 
-**Justification:**
-- Risk is a **gate**, not just a weight—catastrophic risks are filtered before scoring
-- Residual risk (after gating) represents manageable operational risk
-- Over-weighting risk leads to paralysis; under-weighting leads to failures
+**Reasoning (illustrative assumption):**
+- Risk is a **gate**, not just a weight: candidates above the risk threshold are filtered before ranking
+- The weight therefore applies only to the risk that remains after gating
+- The specific value 0.20 is a judgment. ISO 31000 and the NIST AI RMF are general risk-management references and do not prescribe it
 
-**Research Basis:**
-| Source | Finding |
-|--------|---------|
-| ISO 31000 Risk Management | Risk appetite should be explicit and bounded |
-| NIST AI RMF | Recommends tiered risk approach: eliminate → mitigate → accept |
-| MIT Technology Review 2023 | "Risk-averse organizations 2.5x slower to realize AI value" |
-| Banking industry practice | Operational risk capital typically 15-25% of risk-weighted assets |
-
-**Valid Range:** 0.10 - 0.40
+**Suggested Range:** 0.10 - 0.40
 - Below 0.10: Reckless automation
 - Above 0.40: Risk-averse paralysis (see SCN_COMPLIANCE scenario)
 
@@ -101,9 +83,9 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 | **High Growth** | 40/40/20 | Scaling requires solid foundation; balanced value |
 | **Compliance Heavy** | 30/35/35 | Regulated industry; risk dominates (healthcare, finance) |
 
-**Industry Benchmarks for Weight Profiles:**
+**Illustrative Weight Profiles (assumptions, not benchmarks):**
 
-| Industry | Typical R/ROI/Risk | Source |
+| Industry | Example R/ROI/Risk | Reasoning |
 |----------|-------------------|--------|
 | Technology/SaaS | 30/50/20 | High risk tolerance, growth focus |
 | Financial Services | 35/30/35 | Regulatory pressure, compliance costs |
@@ -122,19 +104,11 @@ In weighted scoring models, weight selection is the most scrutinized parameter c
 **Definition:** Process steps scoring below this threshold on Readiness are excluded from prioritization regardless of ROI potential.
 
 **Justification:**
-The gate prevents the "garbage in, garbage out" problem. Research shows:
+The gate keeps poorly prepared processes out of the ranking, however attractive their ROI looks.
 
-| Readiness Level | Automation Success Rate | Source |
-|-----------------|------------------------|--------|
-| < 40 | 12% | Forrester 2022 |
-| 40-60 | 48% | Forrester 2022 |
-| 60-80 | 76% | Forrester 2022 |
-| > 80 | 91% | Forrester 2022 |
-
-**Gate = 50 Rationale:**
-- Below 50: Less than coin-flip success probability
-- Aligns with "readiness assessment" frameworks (CMM Level 3 ≈ 50%)
-- Provides meaningful filtering without over-restriction
+**Gate = 50 Rationale (illustrative assumption):**
+- 50 is the midpoint of the 0-100 readiness scale
+- It is not a success probability, and no relationship between readiness score and success rate has been estimated
 
 **Scenario Variations:**
 | Scenario | Gate | Rationale |
@@ -155,9 +129,11 @@ The gate prevents the "garbage in, garbage out" problem. Research shows:
 **Justification:**
 Risk gating is a **non-compensatory** decision rule—high risk cannot be offset by high ROI. This aligns with:
 
-- **Prospect Theory (Kahneman & Tversky):** Losses loom larger than gains
-- **Enterprise Risk Management:** Certain risks are "no-go" regardless of upside
-- **Regulatory Practice:** Some activities prohibited, not just penalized
+- **Loss aversion (Kahneman & Tversky, 1979):** Losses loom larger than gains
+- **Risk appetite:** An organization may treat certain risks as "no-go" regardless of upside
+- **Prohibited activities:** Some activities may be ruled out, not just penalized
+
+These ideas support having a gate. They do not establish the value 70, which is an illustrative assumption.
 
 **Risk Score Interpretation:**
 | Risk Score | Interpretation | Recommended Action |
@@ -170,7 +146,7 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 **Gate = 70 Rationale:**
 - Allows elevated-risk processes with safeguards
 - Blocks truly high-risk processes (financial decisions, safety-critical)
-- Empirically: 70th percentile typically separates "manageable" from "unacceptable" in risk distributions
+- The value is a judgment on the 0-100 risk scale, not a percentile or an estimate from data
 
 ---
 
@@ -187,8 +163,8 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 
 **Why Equal Weights?**
 - Readiness is a **conjunctive** requirement—weakness in any area is fatal
-- Research (Davenport 2018): "Data, process, and technology readiness contribute roughly equally to AI project success"
-- Equal weights are robust to measurement error (Dawes 1979: "improper linear models")
+- There is no outcome data in this project to support unequal weights
+- Equal weighting is a common simple baseline for linear models (see Dawes, 1979)
 
 ---
 
@@ -204,7 +180,6 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 **Feasibility Overweighted (0.30) Because:**
 - Infeasible automation wastes all investment
 - Other factors matter only if automation is possible
-- Aligns with "technical due diligence" emphasis in AI adoption literature
 
 ---
 
@@ -218,8 +193,10 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 
 **Compliance and Customer Harm Equally Weighted (0.35) Because:**
 - Both represent catastrophic risk categories
-- GDPR fines: up to 4% of global revenue
-- Customer churn from AI failures: 15-30% for affected customers (Qualtrics 2022)
+- Fines can be large: for the most serious infringements, GDPR allows up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher ([Regulation (EU) 2016/679 (GDPR), Article 83(5)](https://gdpr-info.eu/art-83-gdpr/))
+- Poor automated service may cause customers to leave; no churn rate is assumed or estimated here
+
+These points explain the ordering. The 0.35 and 0.30 values are illustrative assumptions.
 
 ---
 
@@ -229,24 +206,16 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 
 **Definition:** Percentage of manual work that shifts to AI for each automation type.
 
-| Automation Type | Shift Rate | Empirical Basis |
-|-----------------|------------|-----------------|
-| Full | 70% | IBM Watson case studies: 65-80% deflection |
-| Partial | 40% | McKinsey: "augmentation" typically saves 30-50% |
-| Assist | 20% | Gartner: AI copilots improve productivity 15-25% |
+| Automation Type | Shift Rate | Basis |
+|-----------------|------------|-------|
+| Full | 70% | Illustrative assumption: most work shifts, with human fallback |
+| Partial | 40% | Illustrative assumption: work is shared between AI and staff |
+| Assist | 20% | Illustrative assumption: AI supports staff, who still do most of the work |
 
 **Why Not 100% for Full Automation?**
 - Edge cases always require human handling
 - System downtime and errors create fallback volume
-- Customer preference for human contact (estimated 15-20%)
-
-**Research Sources:**
-| Source | Finding |
-|--------|---------|
-| IBM 2021 | Watson Assistant achieves 70% containment in customer service |
-| Salesforce 2022 | Einstein Bots handle 68% of routine inquiries |
-| Zendesk 2023 | AI-first approach deflects 40-60% of tickets |
-| McKinsey 2022 | Automation potential varies 30-70% by process type |
+- Some customers prefer human contact
 
 ---
 
@@ -257,22 +226,17 @@ Risk gating is a **non-compensatory** decision rule—high risk cannot be offset
 **Definition:** Percentage of theoretical automation potential actually realized.
 
 **Justification:**
-Automation projects rarely achieve 100% of projected benefits due to:
+Automation projects may not achieve all of their projected benefits, for example because of:
 - Change management resistance
 - Integration challenges
 - Scope creep during implementation
 - Training and ramp-up period
 
-**Industry Benchmarks:**
-| Source | Realized vs. Projected |
-|--------|----------------------|
-| McKinsey Implementation Study | 67% average realization |
-| BCG AI Adoption Report | 70-85% for mature organizations |
-| Bain Digital Transformation | 60-75% typical range |
+No verified benchmark is used for this value.
 
 **Default = 0.80 Rationale:**
 - Assumes reasonably mature organization
-- Conservative but not pessimistic
+- An illustrative assumption, not a measured or benchmarked rate
 - Scenario-adjustable for context
 
 ---
@@ -281,20 +245,21 @@ Automation projects rarely achieve 100% of projected benefits due to:
 
 | Parameter | Default | Justification |
 |-----------|---------|---------------|
-| `agent_cost_per_hour` | $28 | BLS median for customer service + 30% benefits/overhead |
-| `overhead_multiplier` | 1.15 | Management, facilities, tools (15% of direct labor) |
-| `base_implementation_cost` | $25,000 | Per-process AI implementation (vendor + internal) |
+| `agent_cost_per_hour` | $28 | BLS median wage plus assumed loadings (derivation below) |
+| `overhead_multiplier` | 1.15 | Assumed: management, facilities, tools (15% of direct labor) |
+| `base_implementation_cost` | $25,000 | Assumed: per-process AI implementation (vendor + internal) |
 
 **Agent Cost Derivation:**
-- BLS Occupational Employment Statistics: Customer Service Rep median = $18.16/hr
-- Benefits loading: 30% (healthcare, PTO, retirement)
+- Verified: U.S. median hourly wage for customer service representatives, May 2022 = $18.16 ([BLS, *Occupational Employment and Wages, May 2022: 43-4051 Customer Service Representatives*](https://www.bls.gov/oes/2022/may/oes434051.htm))
+- Assumed benefits loading: 30% (healthcare, PTO, retirement)
 - Fully loaded: $18.16 × 1.30 = $23.61
-- Add supervision/management overhead: $23.61 × 1.18 = $27.86 ≈ $28
+- Assumed supervision/management overhead of 18%: $23.61 × 1.18 = $27.86 ≈ $28
 
-**Implementation Cost Basis:**
-| Cost Component | Estimate | Source |
+**Illustrative Implementation Cost Breakdown (assumptions, not vendor quotes):**
+
+| Cost Component | Assumed Range | Note |
 |----------------|----------|--------|
-| Vendor/platform fees | $10,000-15,000 | Industry averages |
+| Vendor/platform fees | $10,000-15,000 | Per-process |
 | Integration development | $5,000-10,000 | 40-80 dev hours |
 | Training and change management | $3,000-5,000 | Per-process |
 | Testing and validation | $2,000-5,000 | QA cycles |
@@ -306,10 +271,10 @@ Automation projects rarely achieve 100% of projected benefits due to:
 
 ### 5.1 Purpose
 
-Sensitivity analysis answers: **"How robust are our recommendations to parameter uncertainty?"**
+Sensitivity analysis answers: **"How much do the rankings and savings change when the assumed parameters change?"** It does not test whether the assumptions or the input data are accurate.
 
 This is critical because:
-- Parameters are estimates, not ground truth
+- Parameters are assumptions, not ground truth
 - Stakeholders may disagree on weights
 - Conditions change over time
 
@@ -324,17 +289,19 @@ This is critical because:
 
 ### 5.3 Interpreting Sensitivity Results
 
-**Robust Recommendation:** Ranks highly across all reasonable parameter ranges
-- Example: "Product Setup" ranks #1 in 95% of weight combinations
+**Stable Ranking:** Keeps its position across the tested parameter ranges
+- Example: "Product setup" ranks #1 in all 7 tested weight schemes and in all 500 simulations
 
-**Sensitive Recommendation:** Ranking depends heavily on parameter choices
-- Example: "Account Access" varies from #3 to #12 depending on risk weight
+**Sensitive Ranking:** Position depends heavily on parameter choices
+- Example: "Account access" ranges from #4 to #13 across the 7 tested weight schemes
 
-**Decision Rule:** Prioritize robust recommendations; scrutinize sensitive ones.
+**Reading the Results:** A stable ranking is stable only within the tested ranges and for the given input scores. Scrutinize sensitive rankings, and validate the inputs before acting on either.
 
 ---
 
-## 6. Model Validation Approach
+## 6. Proposed Validation Approach
+
+The checks below are proposals. None of them has been carried out for this project.
 
 ### 6.1 Face Validity
 
@@ -359,7 +326,7 @@ This is critical because:
 ### 6.4 Calibration Cycle
 
 ```
-Initial Parameters (research-based)
+Initial Parameters (illustrative assumptions)
         ↓
 Run Model → Generate Priorities
         ↓
@@ -380,25 +347,26 @@ Re-run Model (improved)
 
 ### 7.1 Key Assumptions
 
-1. **Linearity:** Weighted sum assumes linear relationship between scores and value
-2. **Compensatory:** High ROI can compensate for moderate readiness (within gates)
-3. **Independence:** Metrics are assumed independent (no interaction effects)
-4. **Static:** Parameters don't change during implementation
+1. **Unvalidated inputs:** Parameter values are illustrative assumptions, and the ticket data has unconfirmed provenance
+2. **Linearity:** Weighted sum assumes linear relationship between scores and value
+3. **Compensatory:** High ROI can compensate for moderate readiness (within gates)
+4. **Independence:** Metrics are assumed independent (no interaction effects)
+5. **Static:** Parameters don't change during implementation
 
 ### 7.2 Known Limitations
 
 | Limitation | Impact | Mitigation |
 |------------|--------|------------|
-| No learning curve modeling | May underestimate early costs | Conservative adoption rate |
+| No learning curve modeling | May underestimate early costs | Test lower adoption rates |
 | No dependency modeling | Ignores process interactions | Manual sequencing review |
-| Point estimates | No uncertainty quantification | Sensitivity analysis |
+| Point estimates | Base scenarios carry no uncertainty | Sensitivity analysis |
 | Manual scoring | Subjective assessment | Multiple scorer averaging |
 
 ### 7.3 When to Update Parameters
 
 | Trigger | Action |
 |---------|--------|
-| New industry research | Review and adjust benchmarks |
+| New verified research | Review and adjust assumptions |
 | Post-implementation data | Calibrate shift rates and costs |
 | Organizational change | Re-elicit strategy weights |
 | Regulatory change | Adjust risk weights and gates |
@@ -413,24 +381,23 @@ Re-run Model (improved)
 2. Kahneman, D., & Tversky, A. (1979). "Prospect theory: An analysis of decision under risk." *Econometrica*, 47(2), 263-291.
 3. Saaty, T. L. (1980). *The Analytic Hierarchy Process.* McGraw-Hill.
 
-### Industry Research
+### Verified External Figures
 
-4. McKinsey & Company. (2023). "The State of AI in 2023: Generative AI's Breakout Year."
-5. Gartner. (2022). "Predicts 2023: AI Requires New Approaches to Adoption."
-6. Deloitte AI Institute. (2022). "State of AI in the Enterprise, 5th Edition."
-7. Forrester. (2022). "The Automation Success Index."
-8. Accenture. (2022). "The Art of AI Maturity."
+4. U.S. Bureau of Labor Statistics. *Occupational Employment and Wages, May 2022: 43-4051 Customer Service Representatives.* https://www.bls.gov/oes/2022/may/oes434051.htm
+5. European Union. *Regulation (EU) 2016/679 (General Data Protection Regulation), Article 83.* https://gdpr-info.eu/art-83-gdpr/
 
 ### Standards
 
-9. ISO 31000:2018. Risk Management Guidelines.
-10. NIST AI Risk Management Framework (AI RMF 1.0). January 2023.
+6. ISO 31000:2018. Risk Management Guidelines.
+7. NIST AI Risk Management Framework (AI RMF 1.0). January 2023.
 
 ---
 
 ## Appendix: Parameter Quick Reference
 
 ```yaml
+# All values and ranges are illustrative assumptions
+
 # Dimension Weights (must sum to 1.0)
 weights:
   readiness: 0.35   # Range: 0.25-0.45
@@ -461,5 +428,5 @@ costs:
 ---
 
 *Document Version: 1.0*
-*Last Updated: January 2025*
+*Originally written January 2025; parameter basis revised December 2026*
 *Model Version: ai-readiness-roi v1.0*

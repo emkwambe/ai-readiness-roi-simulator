@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Organizations increasingly face the challenge of allocating limited resources across competing artificial intelligence (AI) initiatives. While AI promises transformative operational improvements, research indicates that 85% of AI projects fail to deliver expected value—primarily due to inadequate process readiness rather than technological limitations. This paper presents a parameterized Multi-Criteria Decision Analysis (MCDA) framework for systematically evaluating and prioritizing AI investments. The model employs weighted scoring across three dimensions—Readiness, Return on Investment (ROI), and Risk—with non-compensatory gates to filter unsuitable candidates. All parameters are justified through industry research and validated via sensitivity analysis, including Monte Carlo simulation. Applied to a real dataset of 8,469 customer support tickets across 16 process categories, the model demonstrates 100% ranking stability for top priorities across 500 simulated parameter variations. The framework is designed for portability across domains including feature prioritization, vendor selection, and technical debt management.
+Organizations increasingly face the challenge of allocating limited resources across competing artificial intelligence (AI) initiatives. This paper presents a parameterized Multi-Criteria Decision Analysis (MCDA) framework for systematically evaluating and prioritizing AI investments. The model employs weighted scoring across three dimensions—Readiness, Return on Investment (ROI), and Risk—with non-compensatory gates to filter unsuitable candidates. The parameters are illustrative assumptions, examined through sensitivity analysis that includes Monte Carlo simulation. In an illustrative application to 16 customer-support process categories, using volumes that total 8,469 tickets, the top-ranked process held its position in all 500 simulated parameter variations. The available ticket records look synthetic and their provenance is unconfirmed, so the results illustrate the method and are not empirical findings. The framework is designed for portability across domains including feature prioritization, vendor selection, and technical debt management.
 
 **Keywords:** Multi-Criteria Decision Analysis, AI Strategy, ROI Modeling, Weighted Scoring, Sensitivity Analysis, Operations Research
 
@@ -12,9 +12,7 @@ Organizations increasingly face the challenge of allocating limited resources ac
 
 ### 1.1 Problem Context
 
-The adoption of artificial intelligence in enterprise operations has accelerated dramatically, with global AI spending projected to exceed $500 billion annually by 2027 (IDC, 2023). However, this investment surge has not been matched by commensurate returns. McKinsey's Global AI Survey (2023) reports that only 22% of organizations have successfully scaled AI beyond pilot programs, while Gartner (2022) estimates that 85% of AI projects fail to transition to production.
-
-A critical examination of these failures reveals a consistent pattern: organizations prioritize technological capability over operational readiness. The fundamental question—*which processes should be automated?*—is often answered through intuition, vendor influence, or executive mandate rather than systematic analysis. This approach leads to misallocated resources, failed implementations, and organizational skepticism toward AI initiatives.
+Organizations have more candidate uses for AI than they can fund at once. The fundamental question—*which processes should be automated?*—may be answered through intuition, vendor influence, or executive mandate rather than systematic analysis. That can lead to misallocated resources and to projects that start before the underlying process is ready.
 
 ### 1.2 Research Objective
 
@@ -24,16 +22,16 @@ This work addresses the prioritization problem through a quantitative decision f
 2. **Return**: What financial value will automation deliver?
 3. **Risk**: What operational, compliance, or reputational risks does automation introduce?
 
-The framework produces a ranked priority list with actionable recommendations, enabling evidence-based resource allocation.
+The framework produces a ranked priority list with actionable recommendations, to support structured discussion of resource allocation.
 
 ### 1.3 Contribution
 
 This paper makes the following contributions:
 
 - A fully parameterized MCDA implementation with documented formulas
-- Research-backed justification for all model parameters
-- Sensitivity analysis demonstrating model robustness
-- Application to real-world customer support data
+- Stated reasoning for the model parameters, which are illustrative assumptions
+- Sensitivity analysis of how rankings and savings respond to those assumptions
+- Illustrative application to customer-support data of unconfirmed provenance
 - Adaptation guidelines for cross-domain portability
 
 ---
@@ -167,38 +165,49 @@ G = 0  otherwise
 
 ---
 
-## 4. Parameter Justification
+## 4. Parameter Assumptions
+
+The values below are illustrative assumptions. They were not estimated from data or taken from verified industry benchmarks. See `docs/PARAMETER_JUSTIFICATION.md` for the reasoning.
 
 ### 4.1 Dimension Weights
 
 | Parameter | Value | Justification |
 |-----------|-------|---------------|
-| w_readiness | 0.35 | Gartner (2022): 85% of AI failures trace to readiness issues |
-| w_roi | 0.45 | McKinsey (2023): ROI is primary criterion for 67% of AI decisions |
-| w_risk | 0.20 | ISO 31000: Risk is gated, residual risk weighted lower |
+| w_readiness | 0.35 | Illustrative assumption; weakest candidates are already gated |
+| w_roi | 0.45 | Illustrative assumption; financial return weighted highest |
+| w_risk | 0.20 | Illustrative assumption; risk is gated, so residual risk is weighted lower |
 
 ### 4.2 Gate Thresholds
 
 | Parameter | Value | Justification |
 |-----------|-------|---------------|
-| min_readiness | 50 | Forrester (2022): <50 readiness correlates with <50% success rate |
-| max_risk | 70 | Enterprise risk management: 70th percentile separates manageable from unacceptable |
+| min_readiness | 50 | Illustrative assumption; midpoint of the 0-100 scale |
+| max_risk | 70 | Illustrative assumption; a judgment on the 0-100 scale |
 
 ### 4.3 Automation Shift Rates
 
 | Type | Rate | Justification |
 |------|------|---------------|
-| Full Automation | 0.70 | IBM Watson studies: 65-80% containment typical |
-| Partial Automation | 0.40 | McKinsey: Augmentation saves 30-50% |
-| AI Assist | 0.20 | Gartner: Copilots improve productivity 15-25% |
+| Full Automation | 0.70 | Illustrative assumption |
+| Partial Automation | 0.40 | Illustrative assumption |
+| AI Assist | 0.20 | Illustrative assumption |
 
 ---
 
-## 5. Results
+## 5. Illustrative Results
+
+### 5.0 Data and Limitations
+
+- **Ticket data:** The project cites a Kaggle customer-support dataset of 8,469 tickets. The raw file is not included. A public copy of what appears to be the same dataset looks synthetic, and it is not confirmed that the tickets represent real events.
+- **Process inputs:** The ticket volumes in `data/ProcessSteps.csv` total 8,469. The origin of its handling-time, response-time and satisfaction values is not documented, and the handling times do not match the calculation in `notebooks/01_analyze_ticket_data.py`.
+- **Scores and costs:** Readiness, suitability and risk scores are analyst-assigned. Costs, monthly volumes and adoption rates are assumptions.
+- **Ticket script:** `notebooks/01_analyze_ticket_data.py` cannot run end-to-end as published, because the ticket file is absent. Its hard-coded input and output paths also require local configuration.
+- **Simulation scenarios:** `python run_model.py --all` reproduces the four committed scenarios below from the included input files.
+- **What reproduction shows:** Reproducing the simulations confirms the calculations. It does not validate the undocumented ticket data or the external parameter assumptions. The savings, ROI and payback figures are model estimates, not observed outcomes.
 
 ### 5.1 Baseline Scenario Rankings
 
-| Rank | Process Step | Priority | Readiness | Risk | Annual Savings |
+| Rank | Process Step | Priority | Readiness | Risk | Modeled Annual Savings |
 |------|--------------|----------|-----------|------|----------------|
 | 1 | Product setup | 93 | 100 | 0 | $28,509 |
 | 2 | Installation support | 89 | 94 | 9 | $22,071 |
@@ -210,14 +219,14 @@ G = 0  otherwise
 
 | Metric | Value |
 |--------|-------|
-| Total Annual Savings | $288,651 |
-| Total Implementation Cost | $266,200 |
-| Portfolio ROI Ratio | 1.08x |
-| Aggregate Payback Period | 11.1 months |
+| Modeled Annual Savings | $288,651 |
+| Assumed Implementation Cost | $266,200 |
+| Modeled ROI Ratio | 1.08x |
+| Modeled Payback Period | 11.1 months |
 
 ### 5.3 Scenario Comparison
 
-| Scenario | Items Prioritized | Items Gated | Annual Savings | Payback |
+| Scenario | Items Prioritized | Items Gated | Modeled Annual Savings | Modeled Payback |
 |----------|-------------------|-------------|----------------|---------|
 | Baseline | 14 | 2 | $288,651 | 11.1 mo |
 | Cost Pressure | 14 | 2 | $423,563 | 6.3 mo |
@@ -230,29 +239,31 @@ G = 0  otherwise
 
 ### 6.1 Monte Carlo Simulation (n=500)
 
+These figures come from `src/sensitivity_analysis.py`, which varies the weights, adoption rate and agent cost. The chart in `outputs/figures/fig4_monte_carlo.png` varies only the weights, so it shows constant savings of about $289K.
+
 | Metric | Value |
 |--------|-------|
-| Mean Annual Savings | $286,000 |
+| Mean Simulated Annual Savings | $286,000 |
 | Standard Deviation | $40,000 |
-| 90% Confidence Interval | [$222K, $354K] |
+| Middle 90% of Simulated Savings | [$222K, $354K] |
 | "Product Setup" Ranked #1 | 500/500 (100%) |
+
+The simulation varies assumed parameter ranges. It tests how sensitive the rankings are to those assumptions, not whether the inputs or savings are accurate.
 
 ### 6.2 Weight Sensitivity
 
-Top two priorities remained stable across all seven tested weight combinations, demonstrating robust recommendations.
+Top two priorities remained stable across all seven tested weight combinations, so the order of those two is not sensitive to the tested weights. Lower-ranked processes moved more: "Account access" ranged from #4 to #13. This does not test the accuracy of the input scores or cost assumptions.
 
 ---
 
 ## 7. Conclusion
 
-This paper presented a parameterized MCDA framework for AI investment prioritization. Applied to real customer support data, the framework identified robust automation candidates validated through sensitivity analysis. The mathematical structure is portable to any multi-criteria prioritization problem.
+This paper presented a parameterized MCDA framework for AI investment prioritization. In an illustrative application to customer-support data of unconfirmed provenance, the top two candidates kept their positions across the tested weights. Validating the framework would require documented operational data, supported parameter values and measured outcomes. The mathematical structure is portable to any multi-criteria prioritization problem.
 
 ---
 
 ## References
 
 Belton, V., & Stewart, T. (2002). *Multiple Criteria Decision Analysis*. Springer.
-Gartner. (2022). *Predicts 2023: AI Requires New Approaches*.
-McKinsey & Company. (2023). *The State of AI in 2023*.
 ISO. (2018). *ISO 31000:2018 Risk Management Guidelines*.
 NIST. (2023). *AI Risk Management Framework*.

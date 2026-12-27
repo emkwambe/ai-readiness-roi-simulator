@@ -1,21 +1,25 @@
 """
-Step 1: Analyze Real Data → Derive Process Steps
-=================================================
-This script analyzes the real support ticket dataset and generates
-the ProcessSteps.csv file with calculated metrics.
+Step 1: Analyze Ticket Data → Derive Process Steps
+===================================================
+This script summarizes a Kaggle customer-support ticket dataset (8,469 tickets
+cited) and writes a ProcessSteps.csv file with calculated metrics.
 
-The goal is to extract REAL patterns from data, not make them up.
+The raw ticket file is not included in this repository. The available records
+look synthetic, and it is not confirmed that they represent real events.
+The committed data/ProcessSteps.csv is not a direct output of this script: its
+handling times do not match the calculation below, and their origin is
+undocumented.
 """
 
 import pandas as pd
 import numpy as np
 from datetime import datetime
 
-# Load real data
+# Load ticket data (raw file not included; update the path to run)
 df = pd.read_csv('/home/claude/learnpath-ai-audit/real_data/customer_support_tickets.csv')
 
 print("=" * 70)
-print("ANALYZING REAL DATA TO DERIVE PROCESS STEPS")
+print("ANALYZING TICKET DATA TO DERIVE PROCESS STEPS")
 print("=" * 70)
 
 # =============================================================================
@@ -192,7 +196,7 @@ print("KEY METRICS FOR BUSINESS PARAMETERS")
 print("=" * 70)
 
 print(f"""
-📊 Derived from Real Data:
+📊 Derived from Ticket Data (provenance unconfirmed):
    Total Monthly Volume (estimate): {len(df)} tickets over ~24 months ≈ {len(df)//24}/month
    Avg First Response Time: {df['first_response_hours'].mean():.1f} hours
    Avg Resolution Time: {df['resolution_hours'].mean():.1f} hours  

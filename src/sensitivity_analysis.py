@@ -4,7 +4,7 @@ sensitivity_analysis.py - Parameter Sensitivity Analysis
 ========================================================
 
 Demonstrates how model recommendations change under different
-parameter assumptions. Critical for establishing model robustness.
+parameter assumptions. It does not validate the assumptions or input data.
 
 This analysis answers:
 1. Are top priorities stable across reasonable weight ranges?
@@ -413,23 +413,22 @@ def main():
     print("""
     KEY FINDINGS:
     
-    1. WEIGHT SENSITIVITY: Top 3 priorities remain stable across most
-       reasonable weight schemes. "Product Setup" and "Installation Support"
-       are robust #1 and #2 recommendations.
+    1. WEIGHT SENSITIVITY: "Product setup" and "Installation support" rank
+       #1 and #2 in all seven tested weight schemes. "Product recommendation"
+       is #3 in six of the seven. Lower ranks vary more.
     
     2. GATE SENSITIVITY: Tightening gates from baseline (50/70) to strict
-       (70/55) reduces candidate pool but may miss viable opportunities.
-       Recommendation: Start with baseline gates, tighten if risk tolerance low.
+       (70/55) reduces the candidate pool and the modeled savings.
     
-    3. COST SENSITIVITY: ROI remains positive across realistic cost ranges.
-       Model is robust to ±25% cost estimation error.
+    3. COST SENSITIVITY: Modeled ROI depends heavily on the cost assumptions.
+       It falls below 1.0x in many of the tested combinations (see the
+       matrix above).
     
-    4. MONTE CARLO: 90% confidence interval for total savings is 
-       approximately ±20% of point estimate. This uncertainty should be
-       communicated to stakeholders.
+    4. MONTE CARLO: The 5th-95th percentile range reflects the assumed
+       parameter ranges. It is not a confidence interval for real savings.
     
-    RECOMMENDATION: Proceed with top 5 priorities - they are robust across
-    all reasonable parameter assumptions.
+    INTERPRETATION: These tests show how the results respond to the assumed
+    parameters. They do not validate the parameters or the input data.
     """)
     
     # Save results

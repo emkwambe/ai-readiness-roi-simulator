@@ -12,21 +12,21 @@ clear; clc; close all;
 
 %% 1. MODEL PARAMETERS
 % -------------------------------------------------------------------------
-% These parameters are justified by industry research (see documentation)
+% Illustrative assumptions, not verified industry benchmarks (see docs/PARAMETER_JUSTIFICATION.md)
 
 % Dimension weights (must sum to 1.0)
-params.w_readiness = 0.35;  % Gartner: 85% AI failures trace to readiness
-params.w_roi = 0.45;        % McKinsey: ROI primary criterion for 67%
-params.w_risk = 0.20;       % ISO 31000: Risk gated, residual weighted lower
+params.w_readiness = 0.35;  % Illustrative assumption
+params.w_roi = 0.45;        % Illustrative assumption
+params.w_risk = 0.20;       % Illustrative assumption; risk is also gated
 
 % Gate thresholds (non-compensatory)
-params.min_readiness_gate = 50;  % Forrester: <50 = <50% success rate
-params.max_risk_gate = 70;       % 70th percentile risk tolerance
+params.min_readiness_gate = 50;  % Illustrative assumption; midpoint of the 0-100 scale
+params.max_risk_gate = 70;       % Illustrative assumption
 
 % Automation shift rates
-params.shift_full = 0.70;     % IBM Watson: 65-80% containment
-params.shift_partial = 0.40;  % McKinsey: 30-50% augmentation savings
-params.shift_assist = 0.20;   % Gartner: 15-25% copilot productivity
+params.shift_full = 0.70;     % Illustrative assumption
+params.shift_partial = 0.40;  % Illustrative assumption
+params.shift_assist = 0.20;   % Illustrative assumption
 
 % Financial parameters
 params.adoption_rate = 0.80;
@@ -38,7 +38,7 @@ params.target_roi = 2.0;     % ratio
 
 %% 2. PROCESS STEPS DATA
 % -------------------------------------------------------------------------
-% 16 process steps derived from real customer support data (8,469 tickets)
+% 16 illustrative customer-support process steps (8,469 tickets cited; provenance unconfirmed)
 
 process_steps = {
     'S01', 'Refund request',        'Billing',    576, 30, 'Assist';

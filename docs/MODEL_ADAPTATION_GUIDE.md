@@ -17,8 +17,8 @@ These are the mathematical foundations—changing them would break the model's v
 | **Scoring formula** | `Score = 100 × Σ(norm × weight) / Σweight` is standard MCDA |
 | **Normalization** | `(score - min) / (max - min)` is mathematically necessary |
 | **Gate logic** | Non-compensatory thresholds are risk management best practice |
-| **Priority formula** | Weighted sum with gates is well-validated |
-| **Sensitivity analysis** | Monte Carlo + weight sensitivity are standard validation |
+| **Priority formula** | Weighted sum with gates is a common MCDA structure |
+| **Sensitivity analysis** | Monte Carlo + weight sensitivity show how results respond to assumptions |
 
 ### 🔧 CUSTOMIZABLE (Must Adapt)
 
@@ -186,7 +186,7 @@ For each weight, document WHY:
 | **Equal weights** | "No strong prior; all criteria matter equally" |
 | **Expert elicitation** | "Based on interviews with 5 product managers" |
 | **Historical data** | "Regression on past project success rates" |
-| **Industry research** | "McKinsey recommends 40% weight on X for this domain" |
+| **Industry research** | "Published study (title, URL) supports a higher weight on X"; cite only sources you have checked |
 | **Stakeholder vote** | "Leadership ranked priorities; converted to weights" |
 
 ---
@@ -262,7 +262,7 @@ python src/sensitivity_analysis.py
 Check:
 - Are top 3 priorities stable across weight schemes?
 - Do gates filter appropriately?
-- Is the model robust to ±20% parameter uncertainty?
+- How much do rankings and savings change when parameters vary by ±20%?
 
 **Step 4.4: Iterate If Needed**
 
@@ -271,7 +271,7 @@ Check:
 | Rankings don't match intuition | Review metric definitions or weights |
 | Too many items gated | Loosen gates |
 | Not enough differentiation | Add discriminating metrics |
-| Results too sensitive | Consider equal weights (more robust) |
+| Results too sensitive | Consider equal weights as a simpler baseline |
 
 ---
 
@@ -614,10 +614,10 @@ SCN_CONS,0.30,0.40,0.30,60,60
 | Define context | 2-4 | Clear problem statement |
 | Design framework | 4-8 | Metrics and weights |
 | Prepare data | 4-8 | Populated CSV files |
-| Calibrate & validate | 2-4 | Validated model |
-| **Total** | **12-24** | **Production-ready model** |
+| Calibrate & test | 2-4 | Sensitivity-tested model |
+| **Total** | **12-24** | **Calibrated draft model** |
 
 ---
 
 *This guide is part of the AI Readiness & ROI Simulator project.*
-*See README.md for model documentation and PARAMETER_JUSTIFICATION.md for research citations.*
+*See README.md for model documentation and PARAMETER_JUSTIFICATION.md for the parameter assumptions.*

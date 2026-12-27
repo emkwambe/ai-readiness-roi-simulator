@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, ScatterChart, Scatter, Cell, Legend, LineChart, Line, PieChart, Pie, CartesianGrid } from 'recharts';
 
-// Real model output data derived from analysis
+// Interface demonstration: hard-coded copies of model outputs, not a live data connection.
+// Savings, ROI and payback are model estimates based on assumed or undocumented inputs.
 const scenarioData = {
   SCN_BASE: {
     name: "Baseline",
@@ -133,7 +134,7 @@ export default function AIReadinessDashboard() {
               AI Readiness & ROI Simulator
             </h1>
             <p style={{ color: COLORS.muted, margin: '8px 0 0', fontSize: '14px' }}>
-              Strategic prioritization of AI investments • Customer Support Operations
+              Interface demonstration • Model estimates, not observed results • Customer Support Operations
             </p>
           </div>
           <div style={{ 
@@ -143,7 +144,7 @@ export default function AIReadinessDashboard() {
             fontSize: '13px',
             color: COLORS.muted
           }}>
-            Data: 8,469 real support tickets • 16 process steps analyzed
+            Illustrative data: 8,469 tickets, provenance unconfirmed • 16 process steps modeled
           </div>
         </div>
       </div>
@@ -191,10 +192,10 @@ export default function AIReadinessDashboard() {
         marginBottom: '24px'
       }}>
         {[
-          { label: 'Annual Savings', value: formatCurrency(scenario.summary.totalSavings), sublabel: 'Potential', color: COLORS.success },
-          { label: 'Implementation Cost', value: formatCurrency(scenario.summary.totalCost), sublabel: 'Estimated', color: COLORS.primary },
-          { label: 'ROI Ratio', value: `${scenario.summary.roi.toFixed(2)}x`, sublabel: 'First Year', color: scenario.summary.roi >= 1 ? COLORS.success : COLORS.warning },
-          { label: 'Payback Period', value: `${scenario.summary.payback} mo`, sublabel: 'Break-even', color: scenario.summary.payback <= 12 ? COLORS.success : COLORS.warning },
+          { label: 'Annual Savings', value: formatCurrency(scenario.summary.totalSavings), sublabel: 'Model estimate', color: COLORS.success },
+          { label: 'Implementation Cost', value: formatCurrency(scenario.summary.totalCost), sublabel: 'Assumed', color: COLORS.primary },
+          { label: 'ROI Ratio', value: `${scenario.summary.roi.toFixed(2)}x`, sublabel: 'First year, modeled', color: scenario.summary.roi >= 1 ? COLORS.success : COLORS.warning },
+          { label: 'Payback Period', value: `${scenario.summary.payback} mo`, sublabel: 'Break-even, modeled', color: scenario.summary.payback <= 12 ? COLORS.success : COLORS.warning },
           { label: 'Steps Prioritized', value: scenario.summary.prioritized, sublabel: 'of 16 total', color: COLORS.secondary },
           { label: 'Steps Gated Out', value: scenario.summary.gated, sublabel: 'High risk', color: COLORS.danger }
         ].map((kpi, i) => (
@@ -551,7 +552,7 @@ export default function AIReadinessDashboard() {
           <strong>Methodology:</strong> Weighted scoring (Readiness + Suitability + Risk) with configurable gates and ROI calculation
         </div>
         <div>
-          AI Business Analyst Portfolio Project • Data-driven AI investment prioritization
+          Portfolio Project • Illustrative AI investment prioritization
         </div>
       </div>
     </div>
